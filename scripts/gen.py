@@ -16,6 +16,9 @@ import time
 import urllib.error
 import urllib.request
 
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from tailfix import strip_tail  # noqa: E402
+
 MODEL = "gemini-3.8-flash-tts"
 VOICE = "Puck"
 # Gemini reads any style prompt aloud, so send bare text and slow it with ffmpeg
@@ -104,6 +107,7 @@ def main():
             if not pcm:
                 failed += 1
                 continue
+            pcm = strip_tail(pcm)
             for sfx, out in outs.items():
                 to_mp3(pcm, out, TEMPO[sfx])
             sha_file.write_text(sha)
